@@ -7,7 +7,7 @@ const USE_MOCK = false; // true: 백엔드 없이 가짜 판정으로 화면 테
 const $ = id => document.getElementById(id);
 const video = $('video'), canvas = $('canvas');
 const ctx = canvas.getContext('2d', { willReadFrequently: true });
-let stream = null, rafId = 0, scanning = false, audioCtx = null;
+let stream = null, rafId = 0, scanning = false, audioCtx = null, redirectTimer = 0;.
 
 const TITLES = { safe: '안전해 보여요', caution: '주의가 필요해요', danger: '위험한 링크예요' };
 
@@ -154,6 +154,27 @@ function showAlert() {
     o.start(); o.stop(audioCtx.currentTime + .45);
   } catch {}
 }
+
+function hideSafeBanner() {
+  clearTimeout(redirectTimer);
+  redirectTimer = 0;
+  $('safe-banner').hidden = true;
+  $('status').hidden = false;
+}
+
+function showSafeBanner(url, score) {
+  const pct = score == null ? 0 : Math.round(score * 100);
+  $('safe-score').textContent = `위험도 ${pct}%`;
+  $('status').hidden = true;
+  $('safe-banner').hidden = false;
+
+  clearTimeout(redirectTimer);
+  redirectTimer = setTimeout(() => {
+    if (!/^https?:\/\//i.test(url)) return;
+    window.location.href = url;
+  }, 2000);
+}
+
 
 // ===== 버튼 =====
 $('start').onclick = () => {
