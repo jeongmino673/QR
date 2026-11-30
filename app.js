@@ -20,6 +20,7 @@ const setStatus = t => { $('status').textContent = t; };
 async function startCamera() {
   show('scan');
   $('scan').classList.remove('busy');
+  hideSafeBanner();
   setStatus('카메라 준비 중…');
   if (!navigator.mediaDevices?.getUserMedia) {
     return setStatus('HTTPS 주소로 접속해야 카메라를 쓸 수 있어요');
@@ -40,6 +41,7 @@ async function startCamera() {
 }
 
 function stopCamera() {
+  hideSafeBanner();
   scanning = false;
   cancelAnimationFrame(rafId);
   stream?.getTracks().forEach(t => t.stop());
@@ -73,9 +75,19 @@ async function onDetect(text) {
   } else {
     try { res = await analyze(text); } catch (e) { res = { error: true, msg: String(e) }; }
   }
+
+  if (!stream) return; // 분석 중 '닫기'를 눌렀으면 무시
+
+  // 안전 판정이면 카메라를 유지한 채 배너만 표시하고 2초 뒤 이동
+  if (!res.error && res.label === 'safe' && !res.noOpen) {
+    showSafeBanner(text, res.score);
+    return;
+  }
+
   stopCamera();
   render(text, res);
 }
+
 
 // ===== 백엔드 연결 =====
 async function analyze(url) {
@@ -186,3 +198,9 @@ $('start').onclick = () => {
 $('stop').onclick = () => { stopCamera(); show('home'); };
 $('again').onclick = startCamera;
 $('alert-close').onclick = () => { $('alert').hidden = true; };
+
+// 링크 이동 시 카메라 자원 정리 및 뒤로가기 복귀 시 홈으로 전환
+window.addEventListener('pagehide', stopCamera);
+window.addEventListener('pageshow', e => {
+  if (e.persisted && $('scan').classList.contains('active') && !stream) show('home');
+});
