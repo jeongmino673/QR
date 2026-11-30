@@ -1,4 +1,4 @@
-.:root{--bg:#222222;--fg:#afeadc}
+:root{--bg:#222222;--fg:#afeadc}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html,body{height:100%;background:#222222;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-tap-highlight-color:transparent}
@@ -34,20 +34,6 @@ h1{font-size:40px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
   width:max-content;max-width:88vw;padding:11px 20px;border-radius:99px;background:rgba(0,0,0,.65);font-size:15px;font-weight:600}
 #stop{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:auto;padding:9px 18px;font-size:15px;background:rgba(0,0,0,.55);border:0}
 
-/* 결과: 판정 색이 화면 전체를 채움 */
-#result[data-level=safe]{--bg:#1e691f;--fg:#fff}
-#result[data-level=caution]{--bg:#f2b00e;--fg:#1d1600}
-#result[data-level=danger]{--bg:#a8001a;--fg:#fff}
-#result>*{width:100%;max-width:340px}
-#title{font-size:32px;font-weight:800;letter-spacing:-.03em}
-#score{font-size:15px;font-weight:600;opacity:.85}
-.meter{height:10px;border-radius:9px;background:rgba(0,0,0,.2);overflow:hidden}
-#bar{display:block;height:100%;width:0;background:currentColor;border-radius:9px;transition:width .7s ease}
-#domain{font-size:22px;font-weight:700;word-break:break-all;margin-top:6px}
-#url{display:block;font-size:13px;line-height:1.5;word-break:break-all;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.16);text-align:left}
-#reasons{padding:0;text-align:left}
-#reasons li{list-style:none;padding:11px 14px;margin-bottom:8px;border-left:4px solid currentColor;border-radius:4px 10px 10px 4px;background:rgba(0,0,0,.16);font-size:15px;line-height:1.5}
-
 /* 안전 링크 배너 */
 #safe-banner{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(32px + env(safe-area-inset-bottom));
   z-index:5;display:flex;align-items:center;gap:12px;width:min(88vw,340px);padding:14px 18px;border-radius:16px;
@@ -62,6 +48,19 @@ h1{font-size:40px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
 @keyframes pop{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* 결과: 판정 색이 화면 전체를 채움 */
+#result[data-level=safe]{--bg:#1e691f;--fg:#fff}
+#result[data-level=caution]{--bg:#f2b00e;--fg:#1d1600}
+#result[data-level=danger]{--bg:#a8001a;--fg:#fff}
+#result>*{width:100%;max-width:340px}
+#title{font-size:32px;font-weight:800;letter-spacing:-.03em}
+#score{font-size:15px;font-weight:600;opacity:.85}
+.meter{height:10px;border-radius:9px;background:rgba(0,0,0,.2);overflow:hidden}
+#bar{display:block;height:100%;width:0;background:currentColor;border-radius:9px;transition:width .7s ease}
+#domain{font-size:22px;font-weight:700;word-break:break-all;margin-top:6px}
+#url{display:block;font-size:13px;line-height:1.5;word-break:break-all;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.16);text-align:left}
+#reasons{padding:0;text-align:left}
+#reasons li{list-style:none;padding:11px 14px;margin-bottom:8px;border-left:4px solid currentColor;border-radius:4px 10px 10px 4px;background:rgba(0,0,0,.16);font-size:15px;line-height:1.5}
 
 /* 위험 경고창 */
 #alert{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
