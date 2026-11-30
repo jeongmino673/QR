@@ -1,4 +1,4 @@
-:root{--bg:#222222;--fg:#afeadc}
+.:root{--bg:#222222;--fg:#afeadc}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html,body{height:100%;background:#222222;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-tap-highlight-color:transparent}
@@ -47,6 +47,21 @@ h1{font-size:40px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
 #url{display:block;font-size:13px;line-height:1.5;word-break:break-all;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.16);text-align:left}
 #reasons{padding:0;text-align:left}
 #reasons li{list-style:none;padding:11px 14px;margin-bottom:8px;border-left:4px solid currentColor;border-radius:4px 10px 10px 4px;background:rgba(0,0,0,.16);font-size:15px;line-height:1.5}
+
+/* 안전 링크 배너 */
+#safe-banner{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(32px + env(safe-area-inset-bottom));
+  z-index:5;display:flex;align-items:center;gap:12px;width:min(88vw,340px);padding:14px 18px;border-radius:16px;
+  background:#1e691f;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:left;animation:pop .25s ease-out}
+#safe-banner .check{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);
+  display:grid;place-items:center;font-size:18px;font-weight:800}
+#safe-banner .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#safe-banner strong{font-size:16px;font-weight:700}
+#safe-score{font-size:13px;opacity:.85}
+#safe-banner .spinner{flex:none;width:22px;height:22px;border:3px solid rgba(255,255,255,.3);
+  border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes pop{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
 
 /* 위험 경고창 */
 #alert{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
