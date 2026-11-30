@@ -1,4 +1,4 @@
-#<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -46,6 +46,16 @@
   <div class="frame"><i></i></div>
   <p id="status">카메라 준비 중…</p>
   <button id="stop" class="btn ghost">닫기</button>
+
+  <!-- 안전 링크 배너 -->
+  <div id="safe-banner" hidden role="status" aria-live="polite">
+    <span class="check" aria-hidden="true">✓</span>
+    <div class="info">
+      <strong>안전한 링크입니다.</strong>
+      <span id="safe-score"></span>
+    </div>
+    <span class="spinner" aria-label="이동 중"></span>
+  </div>
 </section>
 
 <!-- 4. 결과 화면 -->
@@ -71,24 +81,5 @@
 <canvas id="canvas" hidden></canvas>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="app.js"></script>
-
-<!-- 2·3. 카메라 + 자동 인식 화면 -->
-<section id="scan" class="screen">
-  <video id="video" playsinline muted autoplay></video>
-  <div class="frame"><i></i></div>
-  <p id="status">카메라 준비 중…</p>
-  <button id="stop" class="btn ghost">닫기</button>
-
-  <!-- 추가: 안전 링크 배너 -->
-  <div id="safe-banner" hidden role="status" aria-live="polite">
-    <span class="check" aria-hidden="true">✓</span>
-    <div class="info">
-      <strong>안전한 링크입니다.</strong>
-      <span id="safe-score">위험도 0%</span>
-    </div>
-    <span class="spinner" aria-label="이동 중"></span>
-  </div>
-</section>
-
 </body>
 </html>
