@@ -37,7 +37,7 @@ h1{font-size:40px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
 /* 결과: 판정 색이 화면 전체를 채움 */
 #result[data-level=safe]{--bg:#1e691f;--fg:#fff}
 #result[data-level=caution]{--bg:#f2b00e;--fg:#1d1600}
-#result[data-level=danger]{--bg:#691f1e;--fg:#fff}
+#result[data-level=danger]{--bg:#a8001a;--fg:#fff}
 #result>*{width:100%;max-width:340px}
 #title{font-size:32px;font-weight:800;letter-spacing:-.03em}
 #score{font-size:15px;font-weight:600;opacity:.85}
