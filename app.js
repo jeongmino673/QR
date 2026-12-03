@@ -1,5 +1,5 @@
 // ===== 설정 =====
-const API_URL = 'https://wjdqhjiyun#.pythonanywhere.com/predict'; // ← '여기에계정이름'을 본인 PythonAnywhere 계정 이름으로 바꾸세요
+const API_URL = 'https://wjdqhjiyun.pythonanywhere.com/predict'; // ← '여기에계정이름'을 본인 PythonAnywhere 계정 이름으로 바꾸세요
 const USE_MOCK = false; // true: 백엔드 없이 가짜 판정으로 화면 테스트 / false: 실제 API 호출
 
 // 백엔드 응답 형식: { "label": "safe" | "caution" | "danger", "score": 0~1, "reasons": ["..."] }
