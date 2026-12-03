@@ -1,5 +1,5 @@
 // ===== 설정 =====
-const API_URL = 'https://wjdqhjiyun.pythonanywhere.com/predict'; // 백엔드 주소 (배포 후 https 주소로 변경)
+const API_URL = 'https://wjdqhjiyun#.pythonanywhere.com/predict'; // ← '여기에계정이름'을 본인 PythonAnywhere 계정 이름으로 바꾸세요
 const USE_MOCK = false; // true: 백엔드 없이 가짜 판정으로 화면 테스트 / false: 실제 API 호출
 
 // 백엔드 응답 형식: { "label": "safe" | "caution" | "danger", "score": 0~1, "reasons": ["..."] }
@@ -7,7 +7,7 @@ const USE_MOCK = false; // true: 백엔드 없이 가짜 판정으로 화면 테
 const $ = id => document.getElementById(id);
 const video = $('video'), canvas = $('canvas');
 const ctx = canvas.getContext('2d', { willReadFrequently: true });
-let stream = null, rafId = 0, scanning = false, audioCtx = null, redirectTimer = 0;
+let stream = null, rafId = 0, scanning = false, audioCtx = null;
 
 const TITLES = { safe: '안전해 보여요', caution: '주의가 필요해요', danger: '위험한 링크예요' };
 
@@ -16,30 +16,10 @@ function show(id) {
 }
 const setStatus = t => { $('status').textContent = t; };
 
-function hideSafeBanner() {
-  clearTimeout(redirectTimer);
-  redirectTimer = 0;
-  $('safe-banner').hidden = true;
-  $('status').hidden = false;
-}
-
-function showSafeBanner(url, score) {
-  $('safe-score').textContent = score == null ? '위험도 -' : `위험도 ${Math.round(score * 100)}%`;
-  $('status').hidden = true;
-  $('safe-banner').hidden = false;
-
-  clearTimeout(redirectTimer);
-  redirectTimer = setTimeout(() => {
-    if (!/^https?:\/\//i.test(url)) return;
-    window.location.href = url;
-  }, 2000);
-}
-
 // ===== 카메라 (후면 카메라 실시간 영상, 저장 안 함) =====
 async function startCamera() {
   show('scan');
   $('scan').classList.remove('busy');
-  hideSafeBanner();
   setStatus('카메라 준비 중…');
   if (!navigator.mediaDevices?.getUserMedia) {
     return setStatus('HTTPS 주소로 접속해야 카메라를 쓸 수 있어요');
@@ -60,7 +40,6 @@ async function startCamera() {
 }
 
 function stopCamera() {
-  hideSafeBanner();
   scanning = false;
   cancelAnimationFrame(rafId);
   stream?.getTracks().forEach(t => t.stop());
@@ -71,13 +50,19 @@ function stopCamera() {
 // ===== QR 자동 인식 =====
 function tick() {
   if (!scanning) return;
-  if (video.readyState === video.HAVE_ENOUGH_DATA && video.videoWidth) {
-    const w = 640, h = Math.round(w * video.videoHeight / video.videoWidth);
-    canvas.width = w; canvas.height = h;
-    ctx.drawImage(video, 0, 0, w, h);
-    if (typeof jsQR === 'undefined') return setStatus('QR 인식 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요'); #추가
-    const code = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
-    if (code && code.data) return onDetect(code.data);
+  if (typeof jsQR === 'undefined') {
+    return setStatus('QR 인식 도구(jsQR)를 불러오지 못했어요. 인터넷 연결을 확인해 주세요');
+  }
+  try {
+    if (video.readyState === video.HAVE_ENOUGH_DATA && video.videoWidth) {
+      const w = 640, h = Math.round(w * video.videoHeight / video.videoWidth);
+      canvas.width = w; canvas.height = h;
+      ctx.drawImage(video, 0, 0, w, h);
+      const code = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'attemptBoth' });
+      if (code && code.data) return onDetect(code.data);
+    }
+  } catch (e) {
+    return setStatus('스캔 오류: ' + (e && e.message ? e.message : e));
   }
   rafId = requestAnimationFrame(tick);
 }
@@ -95,15 +80,6 @@ async function onDetect(text) {
   } else {
     try { res = await analyze(text); } catch (e) { res = { error: true, msg: String(e) }; }
   }
-
-  if (!stream) return; // 분석 중 '닫기'를 눌렀으면 무시
-
-  // 안전 판정이면 카메라를 유지한 채 배너만 표시하고 2초 뒤 이동
-  if (!res.error && res.label === 'safe' && !res.noOpen) {
-    showSafeBanner(text, res.score);
-    return;
-  }
-
   stopCamera();
   render(text, res);
 }
@@ -196,9 +172,3 @@ $('start').onclick = () => {
 $('stop').onclick = () => { stopCamera(); show('home'); };
 $('again').onclick = startCamera;
 $('alert-close').onclick = () => { $('alert').hidden = true; };
-
-// 링크 이동 시 카메라 자원 정리 및 뒤로가기 복귀 시 홈으로 전환
-window.addEventListener('pagehide', stopCamera);
-window.addEventListener('pageshow', e => {
-  if (e.persisted && $('scan').classList.contains('active') && !stream) show('home');
-});
