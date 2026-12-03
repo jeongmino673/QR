@@ -75,6 +75,7 @@ function tick() {
     const w = 640, h = Math.round(w * video.videoHeight / video.videoWidth);
     canvas.width = w; canvas.height = h;
     ctx.drawImage(video, 0, 0, w, h);
+    if (typeof jsQR === 'undefined') return setStatus('QR 인식 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요'); #추가
     const code = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
     if (code && code.data) return onDetect(code.data);
   }
