@@ -88,7 +88,7 @@ async function onDetect(text) {
 async function analyze(url) {
   if (USE_MOCK) return mock(url);
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 10000);
+  const timer = setTimeout(() => ctrl.abort(), 100000);
   try {
     const r = await fetch(API_URL, {
       method: 'POST',
